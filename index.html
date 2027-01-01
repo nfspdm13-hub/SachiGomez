@@ -165,12 +165,10 @@ a.bubble{text-decoration:none}
 </div>
 
 <div id="contact" style="background:#FFDE59;color:#070A12">
-<div style="max-width:760px;margin:0 auto;padding:72px 24px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
-<h2 style="font-size:48px">Let's Plan Your Campaign</h2>
-<p style="font-size:18px">Email me your brand, campaign idea, timeline and budget range. We'll talk rates there.</p>
-<a href="mailto:contact.sachigomez@gmail.com?subject=Brand%20inquiry" style="background:#070A12;color:#FFFFFF;font-weight:600;text-decoration:none;padding:18px 32px;border-radius:999px">Email Sachi</a>
-<p style="font-size:18px">Or send your message to<br><strong style="overflow-wrap:anywhere;user-select:all">contact.sachigomez@gmail.com</strong></p>
-<button type="button" id="copy-email" style="background:transparent;color:#070A12;border:2px solid #070A12;font:600 16px Inter,sans-serif;padding:12px 24px;border-radius:999px;cursor:pointer">Copy Email</button>
+<div style="max-width:760px;margin:0 auto;padding:24px 20px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+<h2 style="font-size:22px">Let's Plan Your Campaign</h2>
+<p style="font-size:14px">Email me your brand, campaign idea, timeline and budget range. We'll talk rates there.</p>
+<p style="font-size:14px">Send your message to<br><strong style="overflow-wrap:anywhere;user-select:all">contact.sachigomez@gmail.com</strong></p>
 
 </div>
 </div>
@@ -182,44 +180,28 @@ if(list&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:
 list.classList.add('reveal');
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){list.classList.add('show');o.disconnect()}},{threshold:.3}).observe(list);
 }
-var b=document.getElementById('copy-email');
-b.addEventListener('click',function(){
-var done=function(t){b.textContent=t;setTimeout(function(){b.textContent='Copy Email'},2000)};
-if(!navigator.clipboard){done('Select The Address Above');return}
-navigator.clipboard.writeText('contact.sachigomez@gmail.com').then(function(){done('Copied')},function(){done('Select The Address Above')});
-});
 })();
 </script>
 <audio id="theme" src="audio/theme.mp3" preload="auto"></audio>
-<button type="button" id="sound" style="position:fixed;right:16px;bottom:16px;z-index:5;background:#070A12;color:#FFDE59;border:1px solid #FFDE59;font:600 14px Inter,sans-serif;padding:12px 18px;border-radius:999px;cursor:pointer">♪ Music On</button>
 <script>
 (function(){
-var a=document.getElementById('theme'),btn=document.getElementById('sound'),on=true,started=false,timer;
+var a=document.getElementById('theme'),started=false;
 var EVERY=45000;
-try{on=localStorage.getItem('music')!=='off'}catch(e){}
-function label(){btn.textContent=on?'♪ Music On':'♪ Music Off'}
 function play(){
-if(!on||document.hidden)return;
+if(document.hidden)return;
 a.currentTime=0;
 var p=a.play();
 if(p)p.then(begin,function(){});else begin();
 }
-function begin(){if(started)return;started=true;timer=setInterval(play,EVERY)}
-function first(e){
-if(started){remove();return}
-if(e.target!==btn)play();
+function begin(){
+if(started)return;
+started=true;setInterval(play,EVERY);
+['click','keydown','touchend'].forEach(function(t){document.removeEventListener(t,first)});
 }
-function remove(){['click','keydown','touchend'].forEach(function(t){document.removeEventListener(t,first)})}
+function first(){if(!started)play()}
 ['click','keydown','touchend'].forEach(function(t){document.addEventListener(t,first)});
-btn.addEventListener('click',function(){
-if(on&&!started){play();return}
-on=!on;label();
-try{localStorage.setItem('music',on?'on':'off')}catch(e){}
-clearInterval(timer);started=false;
-if(on)play();else a.pause();
-});
 document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause()});
-label();play();
+play();
 })();
 </script>
 </body>
