@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sachi Gomez</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 body{margin:0;background:#070A12}
@@ -21,13 +22,21 @@ a.bubble{text-decoration:none}
 .media img{transition:opacity .25s}.media:hover img{opacity:.85}
 .media span{display:block;margin-top:8px;font-weight:600}
 @media(prefers-reduced-motion:reduce){.bubble{animation:none}}
+.page{background:transparent;position:relative;z-index:1}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:#060912;overflow:hidden}
+.bg i{position:absolute;display:block}
+.bg .panel{inset:0;background:linear-gradient(35deg,#0d0f15,#222328 75%);clip-path:polygon(0 0,89% 0,12% 100%,0 100%)}
+.bg .tl,.bg .br{width:clamp(220px,38vw,560px);aspect-ratio:1419/1391;background:url(img/dots-tl.png) center/contain no-repeat;opacity:.22}
+.bg .tl{left:0;top:0}
+.bg .br{right:0;bottom:0;background-image:url(img/dots-br.png)}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i class="panel"></i><i class="tl"></i><i class="br"></i></div>
 <div class="page" style="color:#F4F5F7;font-family:Inter,sans-serif;font-size:16px;line-height:1.55">
 
 <div style="max-width:1120px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
-<div style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:22px;letter-spacing:2px">SACHI GOMEZ</div>
+<div style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:22px;letter-spacing:2px"><img src="img/logo-sachi.png" alt="" style="width:44px;height:44px;vertical-align:middle;margin-right:10px">SACHI GOMEZ</div>
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
 <a href="#about" style="color:#F4F5F7;text-decoration:none;padding:12px 0">About</a>
 <a href="#audience" style="color:#F4F5F7;text-decoration:none;padding:12px 0">Audience</a>
