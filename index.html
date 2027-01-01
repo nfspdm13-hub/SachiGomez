@@ -190,5 +190,37 @@ navigator.clipboard.writeText('contact.sachigomez@gmail.com').then(function(){do
 });
 })();
 </script>
+<audio id="theme" src="audio/theme.mp3" preload="auto"></audio>
+<button type="button" id="sound" style="position:fixed;right:16px;bottom:16px;z-index:5;background:#070A12;color:#FFDE59;border:1px solid #FFDE59;font:600 14px Inter,sans-serif;padding:12px 18px;border-radius:999px;cursor:pointer">♪ Music On</button>
+<script>
+(function(){
+var a=document.getElementById('theme'),btn=document.getElementById('sound'),on=true,started=false,timer;
+var EVERY=45000;
+try{on=localStorage.getItem('music')!=='off'}catch(e){}
+function label(){btn.textContent=on?'♪ Music On':'♪ Music Off'}
+function play(){
+if(!on||document.hidden)return;
+a.currentTime=0;
+var p=a.play();
+if(p)p.then(begin,function(){});else begin();
+}
+function begin(){if(started)return;started=true;timer=setInterval(play,EVERY)}
+function first(e){
+if(started){remove();return}
+if(e.target!==btn)play();
+}
+function remove(){['click','keydown','touchend'].forEach(function(t){document.removeEventListener(t,first)})}
+['click','keydown','touchend'].forEach(function(t){document.addEventListener(t,first)});
+btn.addEventListener('click',function(){
+if(on&&!started){play();return}
+on=!on;label();
+try{localStorage.setItem('music',on?'on':'off')}catch(e){}
+clearInterval(timer);started=false;
+if(on)play();else a.pause();
+});
+document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause()});
+label();play();
+})();
+</script>
 </body>
 </html>
