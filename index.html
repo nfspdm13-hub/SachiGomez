@@ -95,6 +95,31 @@ header{position:static}
 .portrait{margin-right:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .reveal{opacity:1;transform:none}}
+/* Audience Insights */
+#audience h4{margin:0 0 20px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+#audience ul{margin:0;padding:0}
+.ai-facebook{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:32px;align-items:center;padding:36px 0;border-top:1px solid var(--accent);border-bottom:1px solid var(--line)}
+.ai-facebook h3,.ai-head h3{font-size:28px}
+.ai-head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:72px 0 36px}
+.ai-badge{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:500}
+.ai-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px clamp(32px,7vw,96px)}
+.ai-geo li{display:grid;grid-template-columns:30px 1fr auto;gap:10px 14px;align-items:center;margin-bottom:22px}
+.flag{width:30px;height:20px;border-radius:2px}
+.ai-geo b,.ai-age b{font-weight:500;font-variant-numeric:tabular-nums}
+.ai-geo i{grid-column:2/-1;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--accent) var(--w),var(--line) var(--w))}
+.ai-gender{text-align:center}
+.donut{width:min(220px,100%);aspect-ratio:1;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 0 82.6%,#ecdfff 0)}
+.donut p{width:74%;aspect-ratio:1;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;justify-content:center;color:var(--muted);font-size:13px}
+.donut strong{font:400 38px/1.2 var(--serif);color:var(--ink)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-top:20px!important;font-size:14px}
+.legend li::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--c)}
+.ai-age{grid-column:1/-1;border-top:1px solid var(--line);padding-top:40px}
+.ai-age ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,2vw,28px);text-align:center;font-size:13px;color:var(--muted)}
+.ai-age b{display:block;color:var(--ink);margin-bottom:8px}
+.col{display:flex;align-items:flex-end;height:200px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.col i{width:100%;min-height:2px;background:#5b4a80}
+.top .col i{background:var(--accent)}
+@media(max-width:860px){.ai-grid,.ai-facebook{grid-template-columns:1fr}.ai-age ul{font-size:11px}}
 </style>
 </head>
 <body>
@@ -126,13 +151,20 @@ header{position:static}
 </div></section>
 
 <section id="audience" class="tint"><div class="wrap">
-<p class="eyebrow">Audience</p><h2>Who Is Watching</h2>
-<div class="audience reveal">
-<div><h3>YouTube: Where They Are</h3><ul class="bars"><li><span>Philippines</span><b>35.0%</b><i style="--w:35.0%"></i></li><li><span>Indonesia</span><b>19.4%</b><i style="--w:19.4%"></i></li><li><span>Japan</span><b>8.3%</b><i style="--w:8.3%"></i></li><li><span>United States</span><b>5.8%</b><i style="--w:5.8%"></i></li></ul></div>
-<div><h3>YouTube: Age</h3><ul class="bars"><li><span>18 To 24</span><b>17.6%</b><i style="--w:17.6%"></i></li><li><span>25 To 34</span><b>51.6%</b><i style="--w:51.6%"></i></li><li><span>35 To 44</span><b>23.5%</b><i style="--w:23.5%"></i></li></ul><p class="note">82.6% Male, 17.4% Female</p></div>
-<div><h3>Facebook</h3><p class="big">80%</p><p>Based In The Philippines</p><p class="big" style="margin-top:24px">91.1%</p><p>Men, Mostly Aged 18 To 34</p></div>
+<p class="eyebrow">Audience Insights</p><h2>Who Is Watching</h2>
+<div class="ai-facebook reveal">
+<h3>Facebook</h3>
+<div><p class="big">80%</p><p>Based In The Philippines</p></div>
+<div><p class="big">91.1%</p><p>Men, Mostly Aged 18 To 34</p></div>
 </div>
-<p class="note">YouTube figures cover views over a 28-day period.</p>
+<div class="ai-head"><h3>YouTube</h3><p class="ai-badge">Views Over A 28-Day Period</p></div>
+<div class="ai-grid reveal">
+<div class="ai-geo"><h4>Top Countries</h4><ul><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="10" fill="#0038a8"/><rect x="0" y="10" width="30" height="10" fill="#ce1126"/><path d="M0 0L17 10L0 20Z" fill="#fff"/><circle cx="6" cy="10" r="2.6" fill="#fcd116"/><g fill="#fcd116"><circle cx="1.8" cy="2.6" r="1"/><circle cx="1.8" cy="17.4" r="1"/><circle cx="14" cy="10" r="1"/></g></svg><span>Philippines</span><b>35.0%</b><i style="--w:35.0%"></i></li><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="10" fill="#ce1126"/><rect x="0" y="10" width="30" height="10" fill="#fff"/></svg><span>Indonesia</span><b>19.4%</b><i style="--w:19.4%"></i></li><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg><span>Japan</span><b>8.3%</b><i style="--w:8.3%"></i></li><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#fff"/><rect x="0" y="0.00" width="30" height="1.54" fill="#b22234"/><rect x="0" y="3.08" width="30" height="1.54" fill="#b22234"/><rect x="0" y="6.15" width="30" height="1.54" fill="#b22234"/><rect x="0" y="9.23" width="30" height="1.54" fill="#b22234"/><rect x="0" y="12.31" width="30" height="1.54" fill="#b22234"/><rect x="0" y="15.38" width="30" height="1.54" fill="#b22234"/><rect x="0" y="18.46" width="30" height="1.54" fill="#b22234"/><rect x="0" y="0" width="13" height="10.77" fill="#3c3b6e"/></svg><span>United States</span><b>5.8%</b><i style="--w:5.8%"></i></li><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#009b3a"/><path d="M15 2L28 10L15 18L2 10Z" fill="#fedf00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/></svg><span>Brazil</span><b>2.1%</b><i style="--w:2.1%"></i></li></ul></div>
+<div class="ai-gender"><h4>Gender</h4>
+<div class="donut" role="img" aria-label="82.6% male, 17.4% female"><p><strong>82.6%</strong>Male</p></div>
+<ul class="legend"><li style="--c:var(--accent)">82.6% Male</li><li style="--c:#ecdfff">17.4% Female</li></ul></div>
+<div class="ai-age"><h4>Age Distribution</h4><ul><li><b>1.3%</b><span class="col"><i style="height:2.5%"></i></span><span>13–17</span></li><li><b>17.6%</b><span class="col"><i style="height:34.1%"></i></span><span>18–24</span></li><li class="top"><b>51.6%</b><span class="col"><i style="height:100.0%"></i></span><span>25–34</span></li><li><b>23.5%</b><span class="col"><i style="height:45.5%"></i></span><span>35–44</span></li><li><b>4.8%</b><span class="col"><i style="height:9.3%"></i></span><span>45–54</span></li><li><b>0.9%</b><span class="col"><i style="height:1.7%"></i></span><span>55–64</span></li><li><b>0.3%</b><span class="col"><i style="height:0.6%"></i></span><span>65+</span></li></ul></div>
+</div>
 </div></section>
 
 <section id="partners"><div class="wrap">
