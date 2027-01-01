@@ -57,12 +57,6 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .bars i{grid-column:1/-1;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--accent) var(--w),var(--line) var(--w))}
 .big{font:400 clamp(56px,7vw,88px)/1 var(--serif);color:var(--accent)}
 .note{color:var(--muted);font-size:13px;margin-top:32px}
-.industry{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:40px 0;border-top:1px solid var(--line)}
-.industry h3{font-size:24px;font-style:italic;color:var(--accent)}
-.logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px;margin-bottom:32px}
-.logo img{height:38px;width:auto;opacity:.9;transition:opacity .25s,transform .25s} .logo:hover img{opacity:1;transform:scale(1.05)}
-.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px 20px}
-.names li{font:400 19px/1.3 var(--serif);color:#d8d3e2;transition:color .25s} .names li:hover{color:var(--accent)}
 .services{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
 .services li{display:flex;align-items:center;gap:22px;padding:28px 0;border-top:1px solid var(--line);color:var(--c)}
 .services h3{font-size:clamp(20px,2.4vw,28px);color:var(--ink)}
@@ -88,7 +82,6 @@ blockquote footer{color:var(--muted);font-size:14px;margin-top:16px}
 @media(max-width:860px){
 .hero,.about,.audience,.services{grid-template-columns:1fr}
 .stats .wrap{grid-template-columns:1fr 1fr}
-.industry{grid-template-columns:1fr}
 .covers{grid-template-columns:1fr}
 .stage img{aspect-ratio:4/3}
 header{position:static}
@@ -120,6 +113,28 @@ header{position:static}
 .col i{width:100%;min-height:2px;background:#5b4a80}
 .top .col i{background:var(--accent)}
 @media(max-width:860px){.ai-grid,.ai-facebook{grid-template-columns:1fr}.ai-age ul{font-size:11px}}
+/* Brand Partnerships */
+#partners ul{margin:0;padding:0}
+.bp-label{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.bp-featured{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bp-feature,.bp-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);transition:border-color .25s,transform .25s,box-shadow .25s}
+.bp-feature:hover,.bp-tile:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 30px rgba(183,148,255,.12)}
+.bp-feature{height:190px;padding:24px;gap:22px}
+.bp-feature img{max-width:min(240px,100%);max-height:76px;width:auto}
+.bp-feature p{font-size:13px;color:var(--muted)}
+.bp-lead{grid-column:1/-1;height:240px;border-color:var(--accent);background:linear-gradient(160deg,#241a3b,#15131b 75%)}
+.bp-lead img{max-width:min(320px,100%);max-height:100px}
+.bp-lead p{color:var(--accent);font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.bp-cat{margin-top:72px;border-top:1px solid var(--line);padding-top:32px}
+.bp-cat h3{font-size:clamp(24px,3vw,30px);margin-bottom:24px}
+.bp-cat h4{margin:28px 0 14px;font:500 13px Inter,system-ui,sans-serif;color:var(--accent)}
+.bp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.bp-tile{height:104px;padding:14px;gap:8px}
+.bp-tile img{max-width:min(130px,100%);max-height:40px;width:auto}
+.bp-tile.bp-mark img{width:34px;height:34px}
+.bp-tile span{font:400 18px/1.3 var(--serif)}
+.bp-tile.bp-mark span{font-size:15px}
+@media(max-width:600px){.bp-featured{grid-template-columns:1fr}.bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bp-tile span{font-size:16px}}
 </style>
 </head>
 <body>
@@ -169,7 +184,12 @@ header{position:static}
 
 <section id="partners"><div class="wrap">
 <p class="eyebrow">Partnerships</p><h2>Brands And Titles She Has Worked With</h2>
-<div class="industry reveal"><h3>Gaming</h3><div><ul class="logos"><li class="logo"><img src="img/logo-sega.png" alt="SEGA" width="384" height="129" loading="lazy"></li><li class="logo"><img src="img/logo-steelseries.png" alt="SteelSeries" width="500" height="146" loading="lazy"></li></ul><ul class="names"><li>MSI</li><li>Nintendo Switch</li><li>Mobile Legends</li><li>Honor of Kings</li><li>Genshin Impact</li><li>Valorant PH</li><li>Tower of Fantasy</li><li>Gunbound</li><li>LORDNINE</li><li>Luna M PH</li><li>Duet Night Abyss</li><li>NBA2K x Marvel</li><li>Bilibili</li><li>AltF4</li><li>RAN Online</li><li>RF Online Next</li></ul></div></div><div class="industry reveal"><h3>Lifestyle And Tech</h3><div><ul class="logos"><li class="logo"><img src="img/logo-secretlab.png" alt="Secretlab" width="384" height="122" loading="lazy"></li><li class="logo"><img src="img/logo-spotify.png" alt="Spotify" width="600" height="181" loading="lazy"></li></ul><ul class="names"><li>Oakley Gaming Eyewear</li><li>Sunglass Hut</li><li>Sudio</li><li>EFE Optical</li><li>Onikuma PH</li><li>GameSir</li></ul></div></div><div class="industry reveal"><h3>Food And Family</h3><div><ul class="names"><li>Oreo Pokémon Edition</li><li>Maggi Magic Sarap</li><li>Mountain Dew</li><li>TokyoTreat</li><li>KidsCompany</li></ul></div></div><div class="industry reveal"><h3>Beauty And Care</h3><div><ul class="names"><li>Merythod</li><li>Sunday Hug</li><li>SleepMD</li></ul></div></div>
+<h3 class="bp-label">Featured Partnerships</h3>
+<ul class="bp-featured reveal"><li class="bp-feature bp-lead"><img src="img/logo-sega.png" alt="SEGA" width="384" height="129" loading="lazy"><p>Current PH Ambassador</p></li><li class="bp-feature"><img src="img/logo-steelseries.png" alt="SteelSeries" width="500" height="146" loading="lazy"><p>Gaming &amp; Entertainment</p></li><li class="bp-feature"><img src="img/logo-secretlab.png" alt="Secretlab" width="384" height="122" loading="lazy"><p>Technology &amp; Lifestyle</p></li><li class="bp-feature"><img src="img/logo-spotify.png" alt="Spotify" width="600" height="181" loading="lazy"><p>Technology &amp; Lifestyle</p></li></ul>
+<div class="bp-cat reveal"><h3>Gaming &amp; Entertainment</h3><h4>Brands And Platforms</h4><ul class="bp-grid"><li class="bp-tile"><img src="img/logo-sega.png" alt="SEGA" width="384" height="129" loading="lazy"></li><li class="bp-tile"><img src="img/logo-steelseries.png" alt="SteelSeries" width="500" height="146" loading="lazy"></li><li class="bp-tile bp-mark"><img src="img/logo-msi.svg" alt="" width="24" height="24" loading="lazy"><span>MSI</span></li><li class="bp-tile"><span>Nintendo Switch</span></li><li class="bp-tile bp-mark"><img src="img/logo-bilibili.svg" alt="" width="24" height="24" loading="lazy"><span>Bilibili</span></li><li class="bp-tile"><span>AltF4</span></li></ul><h4>Game Titles</h4><ul class="bp-grid"><li class="bp-tile"><span>Mobile Legends</span></li><li class="bp-tile"><span>Honor of Kings</span></li><li class="bp-tile"><span>Genshin Impact</span></li><li class="bp-tile bp-mark"><img src="img/logo-valorant.svg" alt="" width="24" height="24" loading="lazy"><span>Valorant PH</span></li><li class="bp-tile"><span>Tower of Fantasy</span></li><li class="bp-tile"><span>Gunbound</span></li><li class="bp-tile"><span>LORDNINE</span></li><li class="bp-tile"><span>Luna M PH</span></li><li class="bp-tile"><span>Duet Night Abyss</span></li><li class="bp-tile"><span>NBA2K x Marvel</span></li><li class="bp-tile"><span>RAN Online</span></li><li class="bp-tile"><span>RF Online Next</span></li></ul></div>
+<div class="bp-cat reveal"><h3>Technology &amp; Lifestyle</h3><ul class="bp-grid"><li class="bp-tile"><img src="img/logo-secretlab.png" alt="Secretlab" width="384" height="122" loading="lazy"></li><li class="bp-tile"><img src="img/logo-spotify.png" alt="Spotify" width="600" height="181" loading="lazy"></li><li class="bp-tile"><span>Oakley Gaming Eyewear</span></li><li class="bp-tile"><span>Sunglass Hut</span></li><li class="bp-tile"><span>Sudio</span></li><li class="bp-tile"><span>EFE Optical</span></li><li class="bp-tile"><span>Onikuma PH</span></li><li class="bp-tile"><span>GameSir</span></li></ul></div>
+<div class="bp-cat reveal"><h3>Food &amp; Family</h3><ul class="bp-grid"><li class="bp-tile"><span>Oreo Pokémon Edition</span></li><li class="bp-tile"><span>Maggi Magic Sarap</span></li><li class="bp-tile"><span>Mountain Dew</span></li><li class="bp-tile"><span>TokyoTreat</span></li><li class="bp-tile"><span>KidsCompany</span></li></ul></div>
+<div class="bp-cat reveal"><h3>Beauty &amp; Wellness</h3><ul class="bp-grid"><li class="bp-tile"><span>Merythod</span></li><li class="bp-tile"><span>Sunday Hug</span></li><li class="bp-tile"><span>SleepMD</span></li></ul></div>
 </div></section>
 
 <section class="tint"><div class="wrap">
