@@ -50,6 +50,20 @@ a.bubble{text-decoration:none}
 #brands img[alt=""]{width:40px!important;height:40px!important}
 #brands span{font-size:24px!important;margin-left:6px!important}
 }
+@media(max-width:1023px){
+.hero-btns{display:none!important}
+.hero-img{margin:0 auto}
+.hero-text,h2,#work,.fb{text-align:center}
+.fb{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr}
+.fb>:first-child{grid-column:1/-1}
+.fb>:nth-child(2){grid-area:2/1}.fb>:nth-child(3){grid-area:3/1}
+.fb>:nth-child(4){grid-area:2/2}.fb>:nth-child(5){grid-area:3/2}
+#audience>p{text-align:center}
+.cats>:last-child{grid-column:1/-1}
+}
+@media(min-width:701px) and (max-width:1023px){#about h2{text-align:left}}
+@media(min-width:600px) and (max-width:1023px){.covers{grid-template-columns:repeat(3,1fr)!important;gap:12px!important}}
+@media(max-width:599px){.bubble:last-child{width:calc(min(40vw,200px)*2 + 12px)!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;border-radius:999px!important;padding:16px!important;box-sizing:border-box}}
 </style>
 </head>
 <body>
@@ -70,16 +84,16 @@ a.bubble{text-decoration:none}
 </div>
 
 <div style="max-width:1120px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div class="hero-text" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <p style="color:#FFDE59;font-weight:600;letter-spacing:2px;font-size:14px">STREAMER · SINGER · CONTENT CREATOR</p>
 <h1 style="font-size:clamp(40px,8vw,64px);font-weight:800">Gaming And Music Your Audience Will Show Up For</h1>
 <p style="font-size:18px;color:#C3C8D4">A Filipino creator blending gaming, anime music and family-friendly entertainment, with performances on stage in Saudi Arabia.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div class="hero-btns" style="display:flex;flex-wrap:wrap;gap:12px">
 <a href="#contact" style="background:#FFDE59;color:#070A12;font-weight:600;text-decoration:none;padding:16px 28px;border-radius:999px">Work With Me</a>
 <a href="#audience" style="border:1px solid #5A6175;color:#F4F5F7;font-weight:600;text-decoration:none;padding:16px 28px;border-radius:999px">See The Audience</a>
 </div>
 </div>
-<img src="img/portrait.jpg" alt="Sachi Gomez smiling and gesturing to one side" style="flex:1 1 320px;min-width:0;width:100%;max-width:460px;aspect-ratio:4/5;object-fit:cover;border-radius:24px">
+<img class="hero-img" src="img/portrait.jpg" alt="Sachi Gomez smiling and gesturing to one side" style="flex:1 1 320px;min-width:0;width:100%;max-width:460px;aspect-ratio:4/5;object-fit:cover;border-radius:24px">
 </div>
 
 <div style="background:rgba(17,21,34,.6);border-top:1px solid #252B3B;border-bottom:1px solid #252B3B">
@@ -124,7 +138,7 @@ a.bubble{text-decoration:none}
 <div><div style="display:flex;justify-content:space-between"><span>35 To 44</span><span>23.5%</span></div><div style="height:8px;background:#252B3B"><div style="width:23.5%;height:8px;background:#FFDE59"></div></div></div>
 <p style="color:#C3C8D4">82.6% Male, 17.4% Female</p>
 </div>
-<div style="background:#111522;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div class="fb" style="background:#111522;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <h3 style="font-size:24px">Facebook</h3>
 <h3 style="font-size:56px;color:#FFDE59">80%</h3>
 <p>Based In The Philippines</p>
@@ -139,7 +153,7 @@ a.bubble{text-decoration:none}
 <div style="max-width:1120px;margin:0 auto;padding:72px 24px;display:flex;flex-direction:column;gap:32px">
 <h2 style="font-size:40px">Brands And Titles She Has Worked With</h2>
 <ul id="brands" aria-label="Prominent brand partners" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px"><li style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;height:120px;padding:20px;background:#070A12;border:1px solid #252B3B;border-radius:18px"><img src="img/logo-sega.png" alt="SEGA" style="max-width:100%;max-height:64px;width:auto;height:auto"></li><li style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;height:120px;padding:20px;background:#070A12;border:1px solid #252B3B;border-radius:18px"><img src="img/logo-steelseries.png" alt="SteelSeries" style="max-width:100%;max-height:64px;width:auto;height:auto"></li><li style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;height:120px;padding:20px;background:#070A12;border:1px solid #252B3B;border-radius:18px"><img src="img/logo-secretlab.png" alt="Secretlab" style="max-width:100%;max-height:64px;width:auto;height:auto"></li><li style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;height:120px;padding:20px;background:#070A12;border:1px solid #252B3B;border-radius:18px"><img src="img/logo-spotify.png" alt="Spotify" style="max-width:100%;max-height:64px;width:auto;height:auto"></li><li style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;height:120px;padding:20px;background:#070A12;border:1px solid #252B3B;border-radius:18px"><img src="img/logo-msi.svg" alt="" style="width:76px;height:76px"><span style="font:italic 800 40px Inter,sans-serif;margin-left:12px">MSI</span></li><li style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;height:120px;padding:20px;background:#070A12;border:1px solid #252B3B;border-radius:18px"><img src="img/logo-gamesir.png" alt="GameSir" style="max-width:100%;max-height:64px;width:auto;height:auto"></li></ul>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div class="cats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
 <div style="background:#070A12;border-top:4px solid #8B7CFF;grid-column:1/-1;border-radius:18px;padding:24px"><h3 style="font-size:24px;color:#8B7CFF;margin-bottom:16px">Gaming</h3><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px"><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Nintendo Switch</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Mobile Legends</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Honor of Kings</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Genshin Impact</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600"><img src="img/logo-valorant.svg" alt="" width="18" height="18" style="vertical-align:-3px;margin-right:8px">Valorant PH</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Tower of Fantasy</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Gunbound</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">LORDNINE</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Luna M PH</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">Duet Night Abyss</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">NBA2K x Marvel</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600"><img src="img/logo-bilibili.svg" alt="" width="18" height="18" style="vertical-align:-3px;margin-right:8px">Bilibili</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">AltF4</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">RAN Online</li><li style="background:#8B7CFF24;border:1px solid #8B7CFF80;border-radius:999px;padding:8px 16px;font-weight:600">RF Online Next</li></ul></div>
 <div style="background:#070A12;border-top:4px solid #3FE0D0;border-radius:18px;padding:24px"><h3 style="font-size:24px;color:#3FE0D0;margin-bottom:16px">Lifestyle And Tech</h3><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px"><li style="background:#3FE0D024;border:1px solid #3FE0D080;border-radius:999px;padding:8px 16px;font-weight:600">Oakley Gaming Eyewear</li><li style="background:#3FE0D024;border:1px solid #3FE0D080;border-radius:999px;padding:8px 16px;font-weight:600">Sunglass Hut</li><li style="background:#3FE0D024;border:1px solid #3FE0D080;border-radius:999px;padding:8px 16px;font-weight:600">Sudio</li><li style="background:#3FE0D024;border:1px solid #3FE0D080;border-radius:999px;padding:8px 16px;font-weight:600">EFE Optical</li><li style="background:#3FE0D024;border:1px solid #3FE0D080;border-radius:999px;padding:8px 16px;font-weight:600">Onikuma PH</li></ul></div>
 <div style="background:#070A12;border-top:4px solid #FFA24C;border-radius:18px;padding:24px"><h3 style="font-size:24px;color:#FFA24C;margin-bottom:16px">Food And Family</h3><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px"><li style="background:#FFA24C24;border:1px solid #FFA24C80;border-radius:999px;padding:8px 16px;font-weight:600">Oreo Pokémon Edition</li><li style="background:#FFA24C24;border:1px solid #FFA24C80;border-radius:999px;padding:8px 16px;font-weight:600">Maggi Magic Sarap</li><li style="background:#FFA24C24;border:1px solid #FFA24C80;border-radius:999px;padding:8px 16px;font-weight:600">Mountain Dew</li><li style="background:#FFA24C24;border:1px solid #FFA24C80;border-radius:999px;padding:8px 16px;font-weight:600">TokyoTreat</li><li style="background:#FFA24C24;border:1px solid #FFA24C80;border-radius:999px;padding:8px 16px;font-weight:600">KidsCompany</li></ul></div>
@@ -165,7 +179,7 @@ a.bubble{text-decoration:none}
 <h2 style="font-size:40px">On Stage And On Mic</h2>
 <a class="media" href="https://www.instagram.com/sachiimii/reel/CrxwNXmN4hl/" target="_blank" rel="noopener"><img src="img/stage.jpg" alt="Concert stage with Sachi Gomez on the screens and a large crowd at Jeddah Season" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px"></a>
 <p style="color:#C3C8D4">Jeddah Season Anime Village, Saudi Arabia, 2022 and 2023 · <a href="https://www.instagram.com/sachiimii/reel/CrxwNXmN4hl/" target="_blank" rel="noopener">Watch Event Highlights</a></p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div class="covers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
 <a class="media" href="https://www.youtube.com/watch?v=epvaHZdUIEM" target="_blank" rel="noopener"><img src="img/c1.jpg" alt="Sachi Gomez singing her Sobakasu cover" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px"><span>▶ Sobakasu</span></a>
 <a class="media" href="https://www.youtube.com/watch?v=LiYbfADegQQ" target="_blank" rel="noopener"><img src="img/c2.jpg" alt="Sachi Gomez singing her Gurenge cover" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px"><span>▶ Demon Slayer (Gurenge)</span></a>
 <a class="media" href="https://www.youtube.com/watch?v=6lD87SDNZMw" target="_blank" rel="noopener"><img src="img/c3.jpg" alt="Sachi Gomez with her Stay With Me cover" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px"><span>▶ Mayonaka No Door</span></a>
